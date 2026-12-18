@@ -1,6 +1,6 @@
 # Manjeet Singh Rathore — Personal Brand Site
 
-A single-page static website for **Manjeet Singh Rathore, Integration Lead** (TIBCO BWCE/BW5 · Kafka · API & Event-Driven Architecture · AWS/Kubernetes), live at <https://rathore-manjeet.github.io/>.
+A single-page static website for **Manjeet Singh Rathore, Integration Lead** — enterprise integration across TIBCO BWCE/BW5, Kafka, APIs, event-driven architecture and AWS/Kubernetes — and building toward AI engineering. Live at <https://rathore-manjeet.github.io/>.
 
 The design is an editorial "monograph" on warm paper: Fraunces display type, Instrument Sans body text, a forest-and-marigold palette, and a hand-drawn **throughline** that connects the page's key sections like a signal path.
 
@@ -38,10 +38,19 @@ All copy is plain HTML in `index.html`, organised by section:
 | Hero (name, statement, intro, "Now" line) | `<section class="hero">` | `#top` |
 | Selected work (3 plates with SVG figures) | `<section class="work">` | `#work` |
 | About, Toolbox, Career path | `<section class="about">` | `#about` |
+| Next: AI engineering (thesis, Fig. 4 bridge, "Learning now" ledger) | `<section class="next">` | `#next` |
 | Certifications & Education | `<section class="credentials">` | `#certifications` |
 | Contact band | `<section class="contact">` | `#contact` |
 
 Each work plate is an `<article class="plate">`. Add `plate--flip` to alternate the figure to the right. To swap a schematic for a real screenshot, replace the `<svg class="diagram">…</svg>` inside `.plate-mat` with an `<img>` and update the `<figcaption>`.
+
+### Positioning: Integration Lead today, AI engineer next
+
+The site leads with platform-agnostic integration leadership; TIBCO stays where it is factual (summary text, stack lines, career timeline, certification, diagram labels). The **Next** section is deliberately modest: "Learning now" rows are marked in progress and nothing claims finished proficiency.
+
+- To update what you are learning, edit the `<dt>` / `<dd>` pairs inside `.learning-list` in `index.html` (and the matching "Next" line in the hero and the AI row in the Toolbox).
+- When a learning topic turns into a shipped project, add it as a new `<article class="plate">` under Work (with the next Fig. number) and link to it from the Next section.
+- Once two or three real AI projects are on the page, promote the positioning: update the hero statement, `Next` heading, `<title>` / meta description and the JSON-LD `jobTitle` / `knowsAbout`.
 
 Contact details live in the hero email button, the contact band, and the footer. Phone number is intentionally not published.
 
