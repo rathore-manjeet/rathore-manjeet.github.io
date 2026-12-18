@@ -1,0 +1,8 @@
+# Local agent tooling (not part of the website)
+.agents/
+skills-lock.json
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
