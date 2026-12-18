@@ -1,6 +1,6 @@
 # Manjeet Singh Rathore — Personal Brand Site
 
-A single-page static website for **Manjeet Singh Rathore, Integration Lead** (TIBCO BWCE/BW5 · Kafka · API & Event-Driven Architecture · AWS/Kubernetes).
+A single-page static website for **Manjeet Singh Rathore, Integration Lead** (TIBCO BWCE/BW5 · Kafka · API & Event-Driven Architecture · AWS/Kubernetes), live at <https://rathore-manjeet.github.io/>.
 
 The design is an editorial "monograph" on warm paper: Fraunces display type, Instrument Sans body text, a forest-and-marigold palette, and a hand-drawn **throughline** that connects the page's key sections like a signal path.
 
@@ -81,9 +81,9 @@ Tokens live at the top of `styles.css`:
 
 ### GitHub Pages
 
-1. Push this folder to `main`.
+1. Push this folder to `main` of the **`rathore-manjeet.github.io`** repository (a GitHub *user site*, served at the domain root).
 2. Repository **Settings → Pages → Build and deployment**: Source **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. The site appears at `https://rathore-manjeet.github.io/PersonalBrand/`. All asset paths are relative, so the `/PersonalBrand/` subpath works as-is.
+3. The site appears at `https://rathore-manjeet.github.io/`. All asset paths are relative, so it works at the root with no path prefix.
 
 ### Netlify / Vercel
 
