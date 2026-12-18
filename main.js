@@ -3,7 +3,8 @@
    Progressive enhancements only: the page works without JavaScript.
    1. Mobile navigation
    2. Footer year
-   3. "Throughline" — an SVG signal path linking the page's key nodes,
+   3. Experience tenure (whole years + months since March 2015)
+   4. "Throughline" — an SVG signal path linking the page's key nodes,
       drawing as you scroll (static when reduced motion is requested)
    ========================================================================== */
 (function () {
@@ -16,6 +17,44 @@
   /* ---------- Footer year ---------- */
   var yearEl = doc.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Experience tenure ---------- */
+  // Career starts March 2015 (matches the first role in the Career path
+  // timeline). Whole calendar months to today are written into every
+  // [data-tenure] slot, so "Eleven years" / "more than eleven years"
+  // become e.g. "11 years 9 months" without manual edits.
+  var TENURE_START_YEAR = 2015;
+  var TENURE_START_MONTH = 2; // 0-indexed: March
+
+  (function () {
+    var now = new Date();
+    var totalMonths = (now.getFullYear() - TENURE_START_YEAR) * 12 + (now.getMonth() - TENURE_START_MONTH);
+    if (totalMonths < 0) return; // clock earlier than the start date: keep static HTML
+
+    var years = Math.floor(totalMonths / 12);
+    var months = totalMonths % 12;
+    var parts = [];
+    if (years > 0) parts.push(years + (years === 1 ? ' year' : ' years'));
+    if (months > 0) parts.push(months + (months === 1 ? ' month' : ' months'));
+    var phrase = parts.length ? parts.join(' ') : 'less than a month';
+
+    var slots = doc.querySelectorAll('[data-tenure]');
+    for (var i = 0; i < slots.length; i++) slots[i].textContent = phrase;
+
+    // Keep the "11+ years" badge in metadata/JSON-LD in step with the computed
+    // whole years (crawlers that don't run JS still read a true static value).
+    if (years > 0) {
+      var badge = /\d+\+ years/;
+      var plusYears = years + '+ years';
+      var metas = doc.querySelectorAll('meta[name="description"], meta[property="og:description"]');
+      for (var j = 0; j < metas.length; j++) {
+        var content = metas[j].getAttribute('content');
+        if (content) metas[j].setAttribute('content', content.replace(badge, plusYears));
+      }
+      var ld = doc.querySelector('script[type="application/ld+json"]');
+      if (ld && ld.textContent) ld.textContent = ld.textContent.replace(badge, plusYears);
+    }
+  })();
 
   /* ---------- Mobile navigation ---------- */
   var toggle = doc.querySelector('.nav-toggle');

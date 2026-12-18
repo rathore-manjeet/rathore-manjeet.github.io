@@ -19,7 +19,7 @@ Then open <http://localhost:8000>. (Serve over HTTP rather than opening the file
 ```
 index.html              All page content + inline SVG figures + metadata
 styles.css              Design tokens, layout, type, motion, responsive rules
-main.js                 Mobile nav, footer year, throughline SVG builder
+main.js                 Mobile nav, footer year, tenure counter, throughline SVG builder
 assets/
   favicon.svg           Mark (forest square, paper path, marigold node)
   fonts/                Self-hosted woff2 (latin subsets, variable)
@@ -53,6 +53,15 @@ The site leads with platform-agnostic integration leadership; TIBCO stays where 
 - Once two or three real AI projects are on the page, promote the positioning: update the hero statement, `Next` heading, `<title>` / meta description and the JSON-LD `jobTitle` / `knowsAbout`.
 
 Contact details live in the hero email button, the contact band, and the footer. Phone number is intentionally not published.
+
+### Experience tenure
+
+The duration is computed at page open from **March 2015** (the start of the first role in the Career path timeline) and written as whole years + months — e.g. `11 years 9 months` — into every `[data-tenure]` element:
+
+- Hero intro: `<span data-tenure>Eleven years</span> across retail…`
+- About opening: `with <span data-tenure>more than eleven years</span> spent connecting…`
+
+The static text inside those spans is the no-JavaScript fallback; keep it as a true general phrase. To move the start date, edit `TENURE_START_YEAR` / `TENURE_START_MONTH` at the top of `main.js`. The same script bumps the `11+ years` badge in the meta description, OG description and JSON-LD to the computed whole years; the static HTML keeps `11+ years` because link-preview crawlers do not run JavaScript.
 
 ## Design system
 
