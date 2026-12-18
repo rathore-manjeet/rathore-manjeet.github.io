@@ -88,6 +88,8 @@ img, svg { max-width: 100%; }
 
 a { color: inherit; }
 
+.nowrap { white-space: nowrap; }
+
 :focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 4px;
@@ -309,8 +311,11 @@ main > section { position: relative; }
 .name-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.09em;
-  margin-bottom: -0.09em;
+  /* Clip box extends below the tight line box so Fraunces' WONK descenders
+     (j tail, g loop) aren't cut off; the matching negative margin keeps
+     the original line spacing. Keep in sync with line-rise below. */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 .name-line > span { display: inline-block; }
 
@@ -461,7 +466,7 @@ main > section { position: relative; }
 
 /* ---------- Hero load choreography ---------- */
 @keyframes line-rise {
-  from { transform: translateY(112%); }
+  from { transform: translateY(135%); }
   to { transform: translateY(0); }
 }
 @keyframes hero-in {
@@ -470,7 +475,7 @@ main > section { position: relative; }
 }
 
 .js .hero-kicker { opacity: 0; animation: hero-in 0.7s var(--ease-out) 0.08s both; }
-.js .name-line > span { transform: translateY(112%); animation: line-rise 1.05s cubic-bezier(0.19, 0.8, 0.22, 1) both; }
+.js .name-line > span { transform: translateY(135%); animation: line-rise 1.05s cubic-bezier(0.19, 0.8, 0.22, 1) both; }
 .js .name-line:nth-child(1) > span { animation-delay: 0.16s; }
 .js .name-line:nth-child(2) > span { animation-delay: 0.3s; }
 .js .hero-statement { opacity: 0; animation: hero-in 0.85s ease 0.5s both; }
